@@ -200,6 +200,28 @@
     .workflow-card img { display: block; width: 100%; height: auto; }
     .workflow-caption { padding: 16px 21px; border-top: 1px solid var(--line); color: var(--muted); font-size: .87rem; }
 
+    .report-section { background: #f3f7f5; }
+    .report-preview {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .report-preview-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .report-preview-heading h3 { margin: 0; font-size: 1.05rem; }
+    .report-preview-heading p { margin: 0 0 4px; color: var(--muted); font-size: .76rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .report-open-link { flex: 0 0 auto; color: var(--green-dark); font-size: .9rem; font-weight: 750; text-underline-offset: 4px; }
+    .report-frame { display: block; width: 100%; height: min(78vh, 780px); min-height: 540px; border: 0; background: var(--white); }
+    .report-disclaimer { margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
+
     .cli-section { background: #edf4ef; }
     .requirements {
       display: grid;
@@ -387,6 +409,8 @@
       .hero-logo { margin-top: 38px; }
       .section { padding: 70px 18px; }
       .workflow-section { padding-top: 4px; }
+      .report-frame { height: 68vh; min-height: 480px; }
+      .report-preview-heading { align-items: flex-start; flex-direction: column; gap: 10px; padding: 16px; }
       .requirements { grid-template-columns: repeat(2, 1fr); }
       .step { grid-template-columns: 42px minmax(0, 1fr); gap: 13px; padding: 20px 15px; }
       .step-number { width: 38px; height: 38px; border-radius: 12px; }
@@ -422,6 +446,7 @@
       </button>
       <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
         <a href="#about">About</a>
+        <a href="#example-report">Example report</a>
         <a href="#cli">CLI guide</a>
         <a href="#desktop">Desktop apps</a>
         <a class="nav-cta" href="https://github.com/pha4ge/CholeraFlow" target="_blank" rel="noreferrer">Pipeline source <span aria-hidden="true">↗</span></a>
@@ -462,6 +487,32 @@
           <img src="assets/choleraflow-workflow.png" alt="CholeraFlow workflow diagram showing input and backbone quality control, characterization and comparative analysis, and outbreak interpretation and reporting." loading="lazy">
           <figcaption class="workflow-caption">A high-level view of the pipeline. Optional analyses may be skipped when inputs or databases are not configured.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="section report-section" id="example-report" aria-labelledby="report-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-number">SAMPLE OUTPUT</p>
+          <h2 id="report-title">Explore an example report.</h2>
+          <p>Preview the interactive HTML report produced for a small demonstration cohort. Open it separately to explore the full report experience.</p>
+        </div>
+        <div class="report-preview">
+          <div class="report-preview-heading">
+            <div>
+              <p>Synthetic demonstration</p>
+              <h3>CholeraFlow genomic surveillance report</h3>
+            </div>
+            <a class="report-open-link" href="examples/reports/outbreak_report.html#overview" target="_blank" rel="noreferrer">Open full report <span aria-hidden="true">↗</span></a>
+          </div>
+          <iframe
+            class="report-frame"
+            src="examples/reports/outbreak_report.html#overview"
+            title="Interactive preview of the CholeraFlow synthetic demonstration report"
+            loading="lazy"
+            referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="report-disclaimer"><strong>Important:</strong> This report contains synthetic demonstration data only. It does not describe a real outbreak, people, or surveillance event, and must not be used to guide public-health decisions.</p>
       </div>
     </section>
 

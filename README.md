@@ -5,6 +5,8 @@ The site is static HTML; it has no build step or runtime dependencies.
 
 The CLI section links to dedicated beginner setup guides for Java 21,
 Nextflow 24.10.5, Python 3.11, and Bactopia 4.0.0 in `guides/`.
+The homepage also embeds the synthetic report example at
+`examples/reports/outbreak_report.html`; it is demonstration data only.
 
 ## Preview locally
 
