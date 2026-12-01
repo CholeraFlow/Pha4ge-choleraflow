@@ -432,8 +432,80 @@
     .planned-note strong { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; font-size: 1rem; }
     .planned-note strong::before { width: 8px; height: 8px; border-radius: 50%; background: #ffae67; content: ""; }
     .planned-note p { font-size: .88rem; }
+    .desktop-cli-link { display: inline-flex; margin-top: 12px; color: #bce8ca; font-size: .85rem; font-weight: 760; text-underline-offset: 4px; }
+    .desktop-concept {
+      margin: 24px 0 0;
+      padding: clamp(17px, 3vw, 28px);
+      border: 1px solid #dfe8e4;
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 100% 0, rgb(207 236 216 / 54%), transparent 35%),
+        linear-gradient(145deg, #f8fbf8, #edf3f2);
+      box-shadow: 0 16px 42px rgb(22 53 73 / 6%);
+    }
+    .concept-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+    .concept-heading .section-number { margin-bottom: 5px; font-size: .68rem; }
+    .concept-heading h3 { margin: 0; font-size: clamp(1.15rem, 2.3vw, 1.65rem); letter-spacing: -.04em; }
+    .concept-badge { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #ebc7a6; border-radius: 999px; background: #fff7ed; color: #814315; font-size: .67rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+    .concept-window { overflow: hidden; border: 1px solid #cbd9dc; border-radius: 16px; background: white; box-shadow: 0 18px 42px rgb(9 35 63 / 13%); }
+    .concept-window-bar { display: flex; height: 40px; align-items: center; justify-content: space-between; gap: 14px; padding: 0 15px; border-bottom: 1px solid #e1e8e8; background: #f7f9f8; color: #526579; font-size: .7rem; }
+    .concept-window-name { font-weight: 760; }
+    .concept-window-name span { margin-left: 5px; color: #9a6a3d; font-size: .62rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .concept-window-actions { color: #637789; letter-spacing: .2em; }
+    .concept-window-body { display: grid; min-height: 560px; grid-template-columns: 218px minmax(0, 1fr); }
+    .concept-sidebar { display: flex; flex-direction: column; padding: 13px 12px; background: #071d3b; color: #d7e5ea; }
+    .concept-sidebar-brand { display: flex; align-items: center; gap: 7px; margin: 0; color: #f1f6fc; font-size: .73rem; font-weight: 760; }
+    .concept-sidebar-brand img { width: 17px; height: 17px; border-radius: 50%; }
+    .concept-sidebar-lockup { display: flex; flex-direction: column; align-items: center; padding: 13px 4px 15px; border-bottom: 1px solid rgb(255 255 255 / 14%); text-align: center; }
+    .concept-sidebar-lockup img { width: 80px; height: 80px; margin-bottom: 3px; border-radius: 50%; }
+    .concept-sidebar-lockup strong { color: white; font-size: 1.12rem; letter-spacing: -.04em; }
+    .concept-sidebar-lockup span { color: #cfdae7; font-size: .63rem; line-height: 1.45; }
+    .concept-sidebar-caption { margin: 12px 0 5px 7px; color: #89a5b3; font-size: .56rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .concept-sidebar-nav { display: grid; gap: 2px; }
+    .concept-nav-item { display: flex; min-width: 0; align-items: center; gap: 8px; padding: 4px 7px; border-radius: 6px; color: #d3deeb; font-size: .66rem; line-height: 1.25; }
+    .concept-nav-icon { display: grid; width: 17px; height: 17px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(210 231 233 / 30%); border-radius: 5px; color: #c5d6e8; font-size: .63rem; }
+    .concept-nav-item.is-active { background: #0754d3; color: white; }
+    .concept-nav-item.is-active .concept-nav-icon { border-color: rgb(255 255 255 / 48%); color: white; }
+    .concept-sidebar-footer { margin-top: auto; padding: 10px 2px 0; border-top: 1px solid rgb(255 255 255 / 16%); }
+    .concept-sidebar-status { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: #a7e5bd; font-size: .57rem; font-weight: 800; letter-spacing: .04em; }
+    .concept-sidebar-status::before { width: 7px; height: 7px; border-radius: 50%; background: #4ecb84; content: ""; }
+    .concept-sidebar-footer p:not(.concept-sidebar-status) { margin: 0; color: #bfccdc; font-size: .58rem; line-height: 1.4; }
+    .concept-sidebar-footer small { display: block; margin-top: 7px; color: #aebdd0; font-size: .56rem; }
+    .concept-workspace { display: flex; min-width: 0; flex-direction: column; justify-content: flex-start; gap: 12px; padding: clamp(18px, 3vw, 34px); background: #fff; }
+    .concept-welcome-layout { display: grid; min-width: 0; flex: 0 0 auto; grid-template-columns: minmax(0, 1.12fr) minmax(150px, .82fr); align-items: start; gap: 17px; }
+    .concept-welcome-copy { min-width: 0; }
+    .concept-workspace-kicker { margin: 0 0 8px; color: #174eae; font-size: .61rem; font-weight: 850; letter-spacing: .1em; }
+    .concept-workspace h4 { margin: 0 0 5px; color: #10254b; font-size: clamp(1.65rem, 3vw, 2.5rem); letter-spacing: -.05em; line-height: 1.08; }
+    .concept-welcome-subtitle { margin: 0 0 12px; color: #3e506a; font-size: .82rem; }
+    .concept-welcome-rule { height: 1px; margin: 0 0 13px; border: 0; background: #dce3ec; }
+    .concept-welcome-intro { margin: 0 0 13px; color: #56677f; font-size: .68rem; line-height: 1.5; }
+    .concept-feature-list { display: grid; gap: 10px; }
+    .concept-feature { display: grid; min-width: 0; grid-template-columns: 31px minmax(0, 1fr); align-items: start; gap: 9px; }
+    .concept-feature-icon { width: 27px; height: 27px; color: #075bda; }
+    .concept-feature h5 { margin: 0 0 2px; color: #182b4b; font-size: .71rem; line-height: 1.3; }
+    .concept-feature p { margin: 0; color: #596a81; font-size: .61rem; line-height: 1.42; }
+    .concept-welcome-art { display: grid; min-width: 0; min-height: 230px; place-items: center; background: radial-gradient(ellipse at center, rgb(235 243 255 / 72%), transparent 68%); }
+    .concept-welcome-art img { display: block; width: min(100%, 315px); height: auto; mix-blend-mode: multiply; }
+    .concept-local-callout { display: grid; grid-template-columns: 31px minmax(0, 1fr); align-items: center; gap: 10px; width: min(100%, 610px); margin: 0 auto; padding: 10px 13px; border: 1px solid #c4d6fa; border-radius: 9px; background: #f0f5ff; color: #17479b; }
+    .concept-local-callout svg { width: 27px; height: 27px; }
+    .concept-local-callout strong { display: block; margin-bottom: 2px; font-size: .72rem; }
+    .concept-local-callout p { margin: 0; color: #31568e; font-size: .62rem; line-height: 1.4; }
+    .concept-welcome-actions { display: flex; justify-content: center; gap: 12px; }
+    .concept-welcome-button { display: inline-flex; min-width: 145px; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid #cad3df; border-radius: 6px; color: #263a59; font-size: .65rem; font-weight: 700; }
+    .concept-welcome-button.is-primary { border-color: #0754d3; background: #0754d3; color: #fff; }
+    .concept-welcome-dots { display: flex; justify-content: center; gap: 12px; }
+    .concept-welcome-dots span { width: 8px; height: 8px; border-radius: 50%; background: #c3cad3; }
+    .concept-welcome-dots span:first-child { background: #0754d3; }
+    .concept-caption { margin: 12px 0 0; color: #647789; font-size: .75rem; }
+    .desktop-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .desktop-goal { display: flex; align-items: flex-start; gap: 11px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .desktop-goal-index { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: #e8f4ec; color: var(--green-dark); font-size: .68rem; font-weight: 850; }
+    .desktop-goal strong { display: block; margin-bottom: 3px; color: #17364b; font-size: .78rem; }
+    .desktop-goal p { margin: 0; color: var(--muted); font-size: .72rem; line-height: 1.45; }
     .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 17px; }
     .platform-card {
+      position: relative;
+      overflow: hidden;
       padding: 22px;
       border: 1px solid var(--line);
       border-radius: 17px;
@@ -442,6 +514,8 @@
     .platform-icon { width: 28px; height: 28px; margin-bottom: 13px; color: var(--green-dark); }
     .platform-card h3 { margin-bottom: 3px; font-size: 1.05rem; }
     .platform-card p { margin-bottom: 13px; color: var(--muted); font-size: .85rem; }
+    .platform-card::before { position: absolute; top: 0; right: 0; left: 0; height: 4px; background: linear-gradient(90deg, #07844e, #f39a50); content: ""; }
+    .platform-card .status { margin-top: 3px; }
     .status {
       display: inline-flex;
       align-items: center;
@@ -528,6 +602,10 @@
       .step { grid-template-columns: 42px minmax(0, 1fr); gap: 13px; padding: 20px 15px; }
       .step-number { width: 38px; height: 38px; border-radius: 12px; }
       .desktop-intro { grid-template-columns: 1fr; gap: 22px; padding: 25px 20px; }
+      .concept-window-body { grid-template-columns: 1fr; }
+      .concept-sidebar { display: none; }
+      .concept-welcome-layout { grid-template-columns: minmax(0, 1.12fr) minmax(150px, .82fr); }
+      .desktop-goals { grid-template-columns: 1fr; }
       .ack-inner { grid-template-columns: 1fr; }
       .ack-logo-panel { width: min(390px, 100%); }
       .footer-inner { align-items: flex-start; flex-direction: column; }
@@ -545,6 +623,14 @@
       .hero-flow li strong { font-size: .72rem; }
       .runtime-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .runtime-panel { padding: 14px; }
+      .concept-heading { flex-direction: column; }
+      .concept-badge { align-self: flex-start; }
+      .concept-workspace { padding: 15px; }
+      .concept-welcome-layout { grid-template-columns: 1fr; gap: 8px; }
+      .concept-welcome-art { min-height: 150px; }
+      .concept-welcome-art img { width: min(60%, 210px); }
+      .concept-welcome-actions { align-items: stretch; flex-direction: column; gap: 8px; }
+      .concept-welcome-button { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -870,32 +956,142 @@ NXF_VER=24.10.5 nextflow run main.nf \
       <div class="section-inner">
         <div class="desktop-intro">
           <div>
-            <p class="section-number">02 / DESKTOP APPLICATIONS</p>
-            <h2 id="desktop-title">A simpler way to launch is on the roadmap.</h2>
+            <p class="section-number">02 / DESKTOP APPLICATIONS · ROADMAP</p>
+            <h2 id="desktop-title">A clearer desktop experience is on the horizon.</h2>
             <p>We plan desktop companions to make CholeraFlow easier to configure and run—while keeping the scientific workflow transparent and reproducible.</p>
           </div>
           <aside class="planned-note" aria-label="Desktop application availability">
-            <strong>Planned, not released</strong>
-            <p>Desktop apps are upcoming. No installers, download links, or release date are available yet. Use the CLI guide above to run CholeraFlow today.</p>
+            <strong>Planned · not released</strong>
+            <p>There are no desktop apps or installers to download, and no release date has been announced. Use the CLI guide to run CholeraFlow today.</p>
+            <a class="desktop-cli-link" href="#cli">Run CholeraFlow with the CLI <span aria-hidden="true">→</span></a>
           </aside>
         </div>
-        <div class="platform-grid">
+        <figure class="desktop-concept" aria-labelledby="desktop-concept-title">
+          <div class="concept-heading">
+            <div>
+              <p class="section-number">A LOOK AHEAD · CONCEPT PREVIEW</p>
+              <h3 id="desktop-concept-title">A welcoming first screen for the CholeraFlow workflow.</h3>
+            </div>
+            <span class="concept-badge">Illustration · not a real app</span>
+          </div>
+          <div class="concept-window">
+            <div class="concept-window-bar" aria-hidden="true">
+              <div class="concept-window-name">CholeraFlow <span>Concept preview</span></div>
+              <div class="concept-window-actions">— □ ×</div>
+            </div>
+            <div class="concept-window-body">
+              <aside class="concept-sidebar" aria-hidden="true">
+                <p class="concept-sidebar-brand"><img src="assets/choleraflow-icon.png" alt=""> CholeraFlow</p>
+                <div class="concept-sidebar-lockup">
+                  <img src="assets/choleraflow-icon.png" alt="">
+                  <strong>CholeraFlow</strong>
+                  <span><i>Vibrio cholerae</i></span>
+                  <span>Genomic Surveillance Pipeline</span>
+                </div>
+                <p class="concept-sidebar-caption">Workspace</p>
+                <nav class="concept-sidebar-nav" aria-label="Illustrative app navigation">
+                  <span class="concept-nav-item is-active"><span class="concept-nav-icon">⌂</span>Home</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">+</span>New Analysis</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">□</span>Analyses</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">◷</span>Progress</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">▥</span>Results</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">∴</span>Comparisons</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">⊙</span>Outbreaks</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">▤</span>Reports</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">▦</span>Databases</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">▱</span>Storage &amp; Cache</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">⚙</span>Settings</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">☷</span>Logs</span>
+                  <span class="concept-nav-item"><span class="concept-nav-icon">?</span>Help / About</span>
+                </nav>
+                <div class="concept-sidebar-footer">
+                  <p class="concept-sidebar-status">PLANNED · LOCAL-FIRST</p>
+                  <p>Local-first handling is a design goal, not a released feature.</p>
+                  <small>Desktop concept · Not released</small>
+                </div>
+              </aside>
+              <div class="concept-workspace">
+                <div class="concept-welcome-layout">
+                  <div class="concept-welcome-copy">
+                    <p class="concept-workspace-kicker">WELCOME · CONCEPT</p>
+                    <h4>Welcome to CholeraFlow</h4>
+                    <p class="concept-welcome-subtitle">Genomic surveillance for <i>Vibrio cholerae</i></p>
+                    <hr class="concept-welcome-rule">
+                    <p class="concept-welcome-intro">An illustrative home screen for exploring the planned desktop experience.</p>
+                    <div class="concept-feature-list">
+                      <div class="concept-feature">
+                        <svg class="concept-feature-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M8 3c12 3 12 19 0 22M20 3C8 6 8 22 20 25M9 7h10M7 11h14M7 17h14M9 21h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <div><h5>Comprehensive genomic analysis</h5><p>Quality checks, assembly, AMR, virulence, typing, and more.</p></div>
+                      </div>
+                      <div class="concept-feature">
+                        <svg class="concept-feature-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4v7m0 0-7 5m7-5 7 5M7 16v7m14-7v7M14 11v12M11 4h6M4 23h6m8 0h6M12 11h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="4" r="2" fill="white" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="16" r="2" fill="white" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="16" r="2" fill="white" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <div><h5>Outbreak investigation</h5><p>Compare isolates with genomic typing, phylogeny, and clustering.</p></div>
+                      </div>
+                      <div class="concept-feature">
+                        <svg class="concept-feature-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><ellipse cx="14" cy="6" rx="9" ry="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 6v15c0 2 4 3.5 9 3.5s9-1.5 9-3.5V6M5 11c0 2 4 3.5 9 3.5s9-1.5 9-3.5M5 16c0 2 4 3.5 9 3.5s9-1.5 9-3.5" stroke="currentColor" stroke-width="1.7"/></svg>
+                        <div><h5>Local-first by design</h5><p>A proposed approach centered on local analysis and user control.</p></div>
+                      </div>
+                      <div class="concept-feature">
+                        <svg class="concept-feature-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 23h21M7 21v-8h4v8m3 0V7h4v14m3 0V3h4v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <div><h5>Reproducible &amp; transparent</h5><p>Make methods, parameters, and database context easier to review.</p></div>
+                      </div>
+                      <div class="concept-feature">
+                        <svg class="concept-feature-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M7 3h9l7 7v15H7V3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 3v7h7M11 15h8m-8 4h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        <div><h5>Self-contained reports</h5><p>Open generated HTML results with methods and interpretation context.</p></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="concept-welcome-art">
+                    <img src="assets/choleraflow-icon.png" alt="CholeraFlow genomic surveillance mark">
+                  </div>
+                </div>
+                <div class="concept-local-callout">
+                  <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 2.5 23 6v6.8c0 5.3-3.6 9.9-9 12.7-5.4-2.8-9-7.4-9-12.7V6l9-3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10.5 13.8 2.3 2.3 4.8-5.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <p><strong>Proposed direction: local-first analysis.</strong>Keeping data on your computer is a design goal, not a released desktop feature.</p>
+                </div>
+                <div class="concept-welcome-actions" aria-hidden="true">
+                  <span class="concept-welcome-button is-primary">Get started <span>→</span></span>
+                  <span class="concept-welcome-button"><span>▤</span> View documentation</span>
+                </div>
+                <div class="concept-welcome-dots" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="concept-caption">This is an illustrative design concept, not a screenshot or working application. Desktop availability and release timing have not been announced.</figcaption>
+        </figure>
+        <div class="desktop-goals" aria-label="Potential desktop design goals">
+          <article class="desktop-goal">
+            <span class="desktop-goal-index">01</span>
+            <div><strong>Set up with confidence</strong><p>Bring inputs, prerequisites, and project choices into a guided view.</p></div>
+          </article>
+          <article class="desktop-goal">
+            <span class="desktop-goal-index">02</span>
+            <div><strong>Keep the science visible</strong><p>Make workflow steps and analysis context easier to understand.</p></div>
+          </article>
+          <article class="desktop-goal">
+            <span class="desktop-goal-index">03</span>
+            <div><strong>Review and share results</strong><p>Make outputs and their provenance easier to find.</p></div>
+          </article>
+        </div>
+        <div class="platform-grid" aria-label="Planned desktop platforms">
           <article class="platform-card">
             <svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5.5 10.5 4v7H3v-5.5Zm9-1.7L21 2v9h-9V3.8ZM3 12.5h7.5v7L3 18v-5.5Zm9 0h9v9l-9-1.8v-7.2Z" fill="currentColor"/></svg>
             <h3>Windows</h3>
-            <p>Desktop companion planned for Windows.</p>
+            <p>A desktop companion for Windows is planned.</p>
             <span class="status">Coming soon</span>
           </article>
           <article class="platform-card">
             <svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 3.2 7.4v9.2l8.8 4.6 8.8-4.6V7.4L12 2.8Zm0 2.2 6.6 3.4-6.6 3.5-6.6-3.5L12 5Zm-7 5.1 6 3.1v6.2l-6-3.1v-6.2Zm14 0v6.2l-6 3.1v-6.2l6-3.1Z" fill="currentColor"/></svg>
             <h3>Linux</h3>
-            <p>Desktop companion planned for Linux.</p>
+            <p>A desktop companion for Linux is planned.</p>
             <span class="status">Coming soon</span>
           </article>
           <article class="platform-card">
             <svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.4.7-3 .7-.7 0-1.7-.7-2.8-.7a4.2 4.2 0 0 0-3.5 2.1c-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2 2.5 2 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2a9.3 9.3 0 0 0 1.2-2.4 3.6 3.6 0 0 1-2.1-3.2ZM14.5 6.8a3.6 3.6 0 0 0 .8-2.6 3.9 3.9 0 0 0-2.5 1.3 3.4 3.4 0 0 0-.8 2.5 3.3 3.3 0 0 0 2.5-1.2Z" fill="currentColor"/></svg>
             <h3>macOS</h3>
-            <p>Desktop companion planned for macOS.</p>
+            <p>A desktop companion for macOS is planned.</p>
             <span class="status">Coming soon</span>
           </article>
         </div>
