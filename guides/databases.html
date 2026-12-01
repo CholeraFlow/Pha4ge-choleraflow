@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="Beginner's guide to CholeraFlow database setup: ResFinder, VirulenceFinder, EnteroBase cgMLST, provenance, and optional marker references.">
+  <title>Set up CholeraFlow databases · Beginner's guide</title>
+  <link rel="icon" type="image/png" href="../assets/choleraflow-icon.png">
+  <link rel="stylesheet" href="../assets/setup-guides.css">
+  <link rel="stylesheet" href="../assets/database-guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="guide-header">
+    <div class="guide-topbar">
+      <a class="guide-brand" href="../index.html">
+        <img src="../assets/choleraflow-icon.png" alt="">
+        <span>Cholera<span>Flow</span></span>
+      </a>
+      <nav class="guide-nav" aria-label="Main navigation">
+        <a href="../index.html#cli">CLI guide</a>
+        <a href="#database-planner">Build a setup plan</a>
+        <a class="guide-nav-cta" href="../index.html#desktop">Desktop apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guide-main" id="main">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#cli">CLI setup</a> / Database setup</p>
+    <section class="guide-hero database-hero">
+      <p class="guide-kicker">The database control room</p>
+      <h1>Build a database setup that fits your analysis.</h1>
+      <p>CholeraFlow does not need one giant database download to start. Some references ship with the pipeline, Bactopia manages its own resources, and three optional packs extend CholeraFlow analyses. This guide helps you choose, prepare, verify, and record only the resources you intend to use.</p>
+      <div class="database-hero-tags" aria-label="Database setup principles">
+        <span>Local-first</span>
+        <span>Version-aware</span>
+        <span>No surprise downloads</span>
+      </div>
+    </section>
+
+    <div class="guide-grid">
+      <article class="guide-content">
+        <section class="guide-panel" id="map">
+          <p class="guide-kicker">01 / Understand the layers</p>
+          <h2>Not every database is yours to install.</h2>
+          <p>Think of the setup as three layers. The first is ready with the pipeline; the second belongs to Bactopia; the last is opt-in and controlled by you.</p>
+          <div class="database-map">
+            <article class="database-map-card database-map-ready">
+              <span class="database-state">Already included</span>
+              <h3>CholeraFlow reference</h3>
+              <p>The N16961 mapping FASTA and GenBank reference are bundled in the pipeline checkout. No extra download is needed for the standard mapping workflow.</p>
+              <code>assets/references/</code>
+            </article>
+            <article class="database-map-card database-map-managed">
+              <span class="database-state">Bactopia-managed</span>
+              <h3>Backbone resources</h3>
+              <p>Bactopia manages its own datasets and tools, including its MLST and AMRFinderPlus steps. Its containers and required datasets may be fetched on first run.</p>
+              <code>Keep Bactopia run records</code>
+            </article>
+            <article class="database-map-card database-map-optional">
+              <span class="database-state">Choose what to add</span>
+              <h3>CholeraFlow add-on databases</h3>
+              <p>ResFinder, VirulenceFinder, and EnteroBase Vibrio cgMLST are separate local resources. The pipeline does not select them just because they exist.</p>
+              <code>assets/databases/</code>
+            </article>
+          </div>
+          <p class="note"><strong>Good first-run rule:</strong> You can run without the optional packs. If one is missing, its result is shown as <code>not_run</code> or <code>no_schema</code>—never as a biological negative. Add a pack only when its analysis is part of your plan.</p>
+        </section>
+
+        <section class="guide-panel" id="catalog">
+          <p class="guide-kicker">02 / Pick the right data</p>
+          <h2>The optional database catalog.</h2>
+          <div class="database-catalog">
+            <article class="catalog-card">
+              <div class="catalog-card-top"><span class="catalog-index">A</span><span class="catalog-tag">Acquired AMR genes</span></div>
+              <h3>ResFinder</h3>
+              <p>An acquired-gene screen that complements the AMRFinderPlus output collected from Bactopia. It is not a substitute for phenotypic antimicrobial susceptibility testing.</p>
+              <dl><div><dt>Source</dt><dd><a href="https://bitbucket.org/genomicepidemiology/resfinder_db" target="_blank" rel="noreferrer">CGE ResFinder database repository ↗</a></dd></div><div><dt>Local folder</dt><dd><code>assets/databases/resfinder_db/</code></dd></div><div><dt>Enable with</dt><dd><code>--resfinder_db</code> and <code>--run_amr true</code></dd></div></dl>
+            </article>
+            <article class="catalog-card">
+              <div class="catalog-card-top"><span class="catalog-index">B</span><span class="catalog-tag">Virulence genes</span></div>
+              <h3>VirulenceFinder</h3>
+              <p>A database-backed virulence gene screen. It is separate from the optional, manually curated CholeraFlow typing-marker FASTAs described below.</p>
+              <dl><div><dt>Source</dt><dd><a href="https://bitbucket.org/genomicepidemiology/virulencefinder_db" target="_blank" rel="noreferrer">CGE VirulenceFinder database repository ↗</a></dd></div><div><dt>Local folder</dt><dd><code>assets/databases/virulencefinder_db/</code></dd></div><div><dt>Enable with</dt><dd><code>--virulencefinder_db</code> and <code>--run_virulence true</code></dd></div></dl>
+            </article>
+            <article class="catalog-card">
+              <div class="catalog-card-top"><span class="catalog-index">C</span><span class="catalog-tag">Allele comparisons</span></div>
+              <h3>EnteroBase Vibrio cgMLST v1</h3>
+              <p>The supported <code>VIBwgMLST.cgMLSTv1</code> scheme has 1,128 core loci. Raw loci must be prepared into a chewBBACA schema before allele calling can use them.</p>
+              <dl><div><dt>Source</dt><dd><a href="https://enterobase.warwick.ac.uk/schemes/VIBwgMLST.cgMLSTv1/" target="_blank" rel="noreferrer">Official EnteroBase scheme ↗</a></dd></div><div><dt>Local folder</dt><dd><code>assets/databases/cgmlst_vibrio/schema/</code></dd></div><div><dt>Enable with</dt><dd><code>--cgmlst_schema</code> and <code>--run_cgmlst true</code></dd></div></dl>
+            </article>
+          </div>
+          <div class="database-sequence">
+            <span class="sequence-node">Bundled reference</span><span class="sequence-arrow" aria-hidden="true">→</span>
+            <span class="sequence-node">Bactopia manages its own</span><span class="sequence-arrow" aria-hidden="true">→</span>
+            <span class="sequence-node">You select optional packs</span><span class="sequence-arrow" aria-hidden="true">→</span>
+            <span class="sequence-node">Manifest travels with results</span>
+          </div>
+        </section>
+
+        <section class="guide-panel" id="prerequisites">
+          <p class="guide-kicker">03 / Prepare your workstation</p>
+          <h2>Before the first download.</h2>
+          <ul class="dependency-list">
+            <li><strong>CholeraFlow repository</strong>Run the helper from its root directory so files land in the expected locations.</li>
+            <li><strong>Git + Python 3.11</strong>Git fetches the two CGE repositories; Python runs the helper using its standard library.</li>
+            <li><strong>Internet access</strong>The helper contacts the listed public sources. Docker also needs access to fetch workflow images.</li>
+            <li><strong>Enough free storage</strong>Database and container sizes vary. The helper does not estimate total space; check before downloading everything.</li>
+            <li><strong>Java 21 + Nextflow 24.10.5</strong>Required to launch the outer workflow. Use the <a href="java.html">Java</a> and <a href="nextflow.html">Nextflow</a> guides.</li>
+            <li><strong>Bactopia 4.0.0 + Docker</strong>Required by the recommended run profile. Follow the <a href="bactopia.html">Bactopia guide</a>; its own datasets and containers are handled by Bactopia, not this helper.</li>
+            <li><strong>Conda, only for cgMLST prep</strong>Install the pinned chewBBACA 3.3.10 version in an isolated environment if you choose cgMLST.</li>
+            <li><strong>Shared filesystem, if using HPC</strong>Make database paths available to the jobs and container engine on compute nodes.</li>
+          </ul>
+          <p>In the CholeraFlow terminal you have already used for the CLI guide, check your location and available space:</p>
+          <div class="code-card">
+            <pre><code>cd CholeraFlow
+pwd
+git --version
+python3 --version
+df -h .</code></pre>
+            <button class="copy-button" type="button" data-copy="check-db-prereqs" aria-label="Copy database prerequisite checks">Copy</button>
+            <span id="check-db-prereqs" hidden>cd CholeraFlow
+pwd
+git --version
+python3 --version
+df -h .</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p>The database helper itself needs Git, Python 3.11, and network access. The Java, Nextflow, Bactopia, and Docker requirements are for running the workflow after setup; the download helper does not fetch workflow containers or Bactopia's managed datasets.</p>
+          <p class="note"><strong>Where should the repository live?</strong> On Linux, macOS, or WSL 2, keep the project and its working files on a local Linux filesystem when possible. For HPC, use your approved shared project/scratch area and check the cluster's policies for containers, network access, and persistent storage.</p>
+        </section>
+
+        <section class="guide-panel" id="database-planner">
+          <p class="guide-kicker">04 / Interactive setup planner</p>
+          <h2>Choose your add-ons. Get a tailored command set.</h2>
+          <p>Select the analyses you intend to run. The planner creates matching download commands and explicit Nextflow options. It does <strong>not</strong> download anything; review the commands before running them.</p>
+          <fieldset class="database-choices">
+            <legend>Which optional analyses should this setup include?</legend>
+            <label class="database-choice" for="db-resfinder">
+              <input id="db-resfinder" type="checkbox" value="resfinder">
+              <span><strong>ResFinder</strong><small>Include the acquired antimicrobial-resistance gene screen.</small></span>
+              <span class="choice-symbol" aria-hidden="true">+</span>
+            </label>
+            <label class="database-choice" for="db-virulencefinder">
+              <input id="db-virulencefinder" type="checkbox" value="virulencefinder">
+              <span><strong>VirulenceFinder</strong><small>Include the database-backed virulence-gene screen.</small></span>
+              <span class="choice-symbol" aria-hidden="true">+</span>
+            </label>
+            <label class="database-choice" for="db-cgmlst">
+              <input id="db-cgmlst" type="checkbox" value="cgmlst">
+              <span><strong>cgMLST schema</strong><small>Download and prepare the 1,128-locus EnteroBase scheme.</small></span>
+              <span class="choice-symbol" aria-hidden="true">+</span>
+            </label>
+          </fieldset>
+          <p class="planner-status" id="database-plan-status" aria-live="polite"></p>
+          <div class="code-card planner-code">
+            <pre><code id="database-plan"></code></pre>
+            <button class="copy-button" type="button" data-copy="database-plan-copy" aria-label="Copy your generated database and workflow commands">Copy</button>
+            <span id="database-plan-copy" hidden></span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p class="note"><strong>Replace the sample sheet placeholder</strong> with the full path to your own validated CSV before running Nextflow. Keep the final command in your analysis notes together with the generated database manifest.</p>
+        </section>
+
+        <section class="guide-panel" id="download">
+          <p class="guide-kicker">05 / Download the official resources</p>
+          <h2>Run the CholeraFlow database helper.</h2>
+          <p>The helper downloads only the three supported optional resources into the repository's local <code>assets/databases/</code> directory. It uses Git for ResFinder and VirulenceFinder, downloads the EnteroBase loci, and writes a local provenance manifest. It does not install software, fetch Bactopia's datasets, or create marker FASTAs.</p>
+          <ol>
+            <li>Open a terminal at the root of your CholeraFlow checkout—the same directory that contains <code>main.nf</code>.</li>
+            <li>Review free space and make sure Git and Python are available. Close or pause other workflows that are updating this checkout.</li>
+            <li>For all three optional resources, download and verify using the helper. It checks that the current supported cgMLST scheme exposes the expected 1,128 loci.</li>
+          </ol>
+          <div class="code-card">
+            <pre><code>python3 scripts/setup_databases.py --all</code></pre>
+            <button class="copy-button" type="button" data-copy="download-all-db" aria-label="Copy command to download the supported optional databases">Copy</button>
+            <span id="download-all-db" hidden>python3 scripts/setup_databases.py --all</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <div class="success-box"><strong>What this command does</strong>Creates local ResFinder and VirulenceFinder Git checkouts, downloads and decompresses the raw EnteroBase cgMLST loci, and records the resolved source revisions/checksums in <code>assets/databases/database_manifest.json</code>. It does <em>not</em> prepare cgMLST for allele calling yet.</div>
+          <p class="note"><strong>Do not bypass a locus-count warning.</strong> If EnteroBase's published scheme no longer matches the expected count, stop and ask your scientific lead to review the scheme change. Do not add <code>--allow-locus-count-change</code> as a quick fix.</p>
+        </section>
+
+        <section class="guide-panel" id="prepare-cgmlst">
+          <p class="guide-kicker">06 / Prepare cgMLST, if selected</p>
+          <h2>Turn raw loci into an allele-calling schema.</h2>
+          <p>Only follow this section if you selected cgMLST. The pipeline's allele-calling module uses chewBBACA <code>3.3.10</code>; prepare the schema with that same version. Installing it in a dedicated Conda environment keeps it separate from the Bactopia and Python environments.</p>
+          <div class="code-card">
+            <pre><code>conda create -n choleraflow-cgmlst -c conda-forge -c bioconda chewbbaca=3.3.10
+conda activate choleraflow-cgmlst
+chewBBACA.py --version</code></pre>
+            <button class="copy-button" type="button" data-copy="install-chewbbaca" aria-label="Copy commands to install chewBBACA for cgMLST preparation">Copy</button>
+            <span id="install-chewbbaca" hidden>conda create -n choleraflow-cgmlst -c conda-forge -c bioconda chewbbaca=3.3.10
+conda activate choleraflow-cgmlst
+chewBBACA.py --version</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p>The version check should identify chewBBACA 3.3.10. In that activated environment, from the CholeraFlow repository root, prepare the raw loci:</p>
+          <div class="code-card">
+            <pre><code>python3 scripts/setup_databases.py --prepare-cgmlst --cpu 4</code></pre>
+            <button class="copy-button" type="button" data-copy="prepare-cgmlst-db" aria-label="Copy command to prepare the cgMLST database schema">Copy</button>
+            <span id="prepare-cgmlst-db" hidden>python3 scripts/setup_databases.py --prepare-cgmlst --cpu 4</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p>Replace <code>4</code> with a sensible CPU count for your computer. A validated, species-appropriate Prodigal training file is recommended for reproducible preparation; provide one only if your team has selected and documented it:</p>
+          <div class="code-card">
+            <pre><code>python3 scripts/setup_databases.py --prepare-cgmlst --cpu 4 \
+  --prodigal-training-file /absolute/path/to/reviewed_training_file.trn</code></pre>
+            <button class="copy-button" type="button" data-copy="prepare-cgmlst-training" aria-label="Copy cgMLST preparation command with an optional training file">Copy</button>
+            <span id="prepare-cgmlst-training" hidden>python3 scripts/setup_databases.py --prepare-cgmlst --cpu 4 \
+  --prodigal-training-file /absolute/path/to/reviewed_training_file.trn</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <div class="note"><strong>Schema safety:</strong> The helper refuses to overwrite a non-empty prepared schema. Preserve the old schema and manifest before rebuilding. A raw-loci folder is not a prepared schema; the finished schema must contain <code>.schema_config</code>.</div>
+        </section>
+
+        <section class="guide-panel" id="verify">
+          <p class="guide-kicker">07 / Verify before analysis</p>
+          <h2>Use a three-point readiness check.</h2>
+          <div class="readiness-grid">
+            <article><span>01</span><h3>Files exist</h3><p>Each selected database folder is present. For cgMLST, the prepared schema has its configuration marker.</p></article>
+            <article><span>02</span><h3>Revisions are recorded</h3><p>The local JSON manifest parses and contains each downloaded resource's provenance.</p></article>
+            <article><span>03</span><h3>Paths are passed in</h3><p>The run command explicitly points to the database directories. Their presence alone does not activate them.</p></article>
+          </div>
+          <div class="code-card">
+            <pre><code>test -d assets/databases/resfinder_db
+test -d assets/databases/virulencefinder_db
+test -s assets/databases/cgmlst_vibrio/schema/.schema_config
+python3 -m json.tool assets/databases/database_manifest.json
+git -C assets/databases/resfinder_db rev-parse HEAD
+git -C assets/databases/virulencefinder_db rev-parse HEAD</code></pre>
+            <button class="copy-button" type="button" data-copy="verify-db-install" aria-label="Copy database file and provenance checks">Copy</button>
+            <span id="verify-db-install" hidden>test -d assets/databases/resfinder_db
+test -d assets/databases/virulencefinder_db
+test -s assets/databases/cgmlst_vibrio/schema/.schema_config
+python3 -m json.tool assets/databases/database_manifest.json
+git -C assets/databases/resfinder_db rev-parse HEAD
+git -C assets/databases/virulencefinder_db rev-parse HEAD</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p>These checks assume you selected and prepared all three resources. If you selected fewer, run only the checks for those resources. <code>test</code> returns a non-zero status when a file or directory is missing; that is a useful stop signal, not a reason to run with a guessed path.</p>
+          <p>For a quick human-readable manifest view:</p>
+          <div class="code-card">
+            <pre><code>python3 -c 'import json; print(json.dumps(json.load(open("assets/databases/database_manifest.json"))["databases"], indent=2))'</code></pre>
+            <button class="copy-button" type="button" data-copy="print-db-manifest" aria-label="Copy command to display database provenance">Copy</button>
+            <span id="print-db-manifest" hidden>python3 -c 'import json; print(json.dumps(json.load(open("assets/databases/database_manifest.json"))["databases"], indent=2))'</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+        </section>
+
+        <section class="guide-panel" id="run">
+          <p class="guide-kicker">08 / Connect databases to a run</p>
+          <h2>Explicit paths make analyses reproducible.</h2>
+          <p>Run Nextflow from the CholeraFlow repository root. The command planner above emits a complete template; this all-databases example shows the exact paths for each prepared resource. Replace the sample-sheet placeholder and choose a new output directory for each run.</p>
+          <div class="code-card">
+            <pre><code>NXF_VER=24.10.5 nextflow run main.nf \
+  -profile docker \
+  --input "/absolute/path/to/your_samplesheet.csv" \
+  --outdir results \
+  --run_amr true \
+  --run_virulence true \
+  --run_cgmlst true \
+  --resfinder_db "$PWD/assets/databases/resfinder_db" \
+  --virulencefinder_db "$PWD/assets/databases/virulencefinder_db" \
+  --cgmlst_schema "$PWD/assets/databases/cgmlst_vibrio/schema"</code></pre>
+            <button class="copy-button" type="button" data-copy="run-with-databases" aria-label="Copy example Nextflow command with all optional databases">Copy</button>
+            <span id="run-with-databases" hidden>NXF_VER=24.10.5 nextflow run main.nf \
+  -profile docker \
+  --input "/absolute/path/to/your_samplesheet.csv" \
+  --outdir results \
+  --run_amr true \
+  --run_virulence true \
+  --run_cgmlst true \
+  --resfinder_db "$PWD/assets/databases/resfinder_db" \
+  --virulencefinder_db "$PWD/assets/databases/virulencefinder_db" \
+  --cgmlst_schema "$PWD/assets/databases/cgmlst_vibrio/schema"</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <ul>
+            <li><code>--run_amr</code> controls CholeraFlow's AMR branch, which combines Bactopia's AMRFinderPlus output with the optional ResFinder screen. Bactopia's own workflow remains its own managed process.</li>
+            <li><code>--run_virulence</code> controls the VirulenceFinder branch. CholeraFlow's custom typing markers are a separate resource.</li>
+            <li><code>--run_cgmlst</code> controls allele calling and distances. The schema must be prepared, and only shared callable loci contribute to a pairwise distance.</li>
+          </ul>
+          <div class="success-box"><strong>Where to find the audit trail</strong>On completion, the manifest is copied to <code>results/pipeline_info/database_manifest.json</code> and its fingerprint is recorded in <code>run_provenance.json</code>. Keep these files with the original database revisions, Bactopia's nested execution records, Nextflow trace, and the <code>work/</code> directory needed for troubleshooting.</div>
+        </section>
+
+        <section class="guide-panel" id="advanced">
+          <p class="guide-kicker">09 / Advanced resources & safe updates</p>
+          <h2>Custom typing markers are not a download button.</h2>
+          <p>The helper intentionally does <strong>not</strong> provide CholeraFlow's custom typing-marker FASTAs. The pipeline repository does not include a validated production marker set. Those files require expert review; an arbitrary sequence copied from a paper, genome, or database is not a validated substitute.</p>
+          <p>The current typing code expects marker filenames for <code>ompW</code>, <code>rfbN</code>, <code>rfbO139</code>, <code>tcpA_ElTor</code>, <code>tcpA_Classical</code>, <code>ctxA</code>, <code>ctxB</code>, and <code>int_SXT</code> under <code>assets/databases/typing_refs/</code>. It reads the first sequence record in each FASTA. Curate the reference accession.version, feature identity, sequence orientation, retrieval date, checksum, and reviewer, then validate with independently characterized controls. Until that is done, missing markers should remain <code>not_run</code>.</p>
+          <p>Read the pipeline's <a href="https://github.com/pha4ge/CholeraFlow/blob/main/assets/databases/typing_refs/README.md" target="_blank" rel="noreferrer">marker curation notes ↗</a> before considering this advanced option. Do not use the report's synthetic sample or expected calls as scientific validation.</p>
+          <h3>Freeze revisions; update deliberately</h3>
+          <ul>
+            <li>Record the manifest, Git commit IDs, pipeline revision, command, and date with each analysis. A branch name such as <code>main</code> or a container tag alone is not an immutable version.</li>
+            <li>For a controlled rebuild, choose and review exact source commits, then pin them explicitly with <code>--resfinder-ref</code> and <code>--virulencefinder-ref</code>. Record the approved commit IDs; never invent or blindly copy a revision.</li>
+            <li>Existing Git checkouts are not updated by default. <code>--update-existing</code> is an explicit update request; preserve your old manifest and database snapshot first.</li>
+            <li>The cgMLST helper records a checksum for the downloaded archive files. Re-downloading needs the explicit <code>--force-redownload</code> option, and a scheme/locus-count change needs scientific review.</li>
+            <li>Downloaded database trees and manifests are Git-ignored on purpose. Do not commit them to the website or pipeline repository; store controlled snapshots in approved, access-managed storage.</li>
+          </ul>
+        </section>
+
+        <section class="guide-panel" id="troubleshooting">
+          <p class="guide-kicker">10 / Recover without guessing</p>
+          <h2>Common setup stops.</h2>
+          <h3><code>git: command not found</code></h3>
+          <p>Install Git for your operating system, reopen the terminal, and verify <code>git --version</code>. The helper uses Git only to retrieve the ResFinder and VirulenceFinder repositories.</p>
+          <h3><code>chewBBACA.py is not on PATH</code></h3>
+          <p>Activate <code>choleraflow-cgmlst</code> in the terminal running the preparation command, then check <code>command -v chewBBACA.py</code> and <code>chewBBACA.py --version</code>.</p>
+          <h3>The helper says raw cgMLST loci are missing</h3>
+          <p>From the pipeline root, run <code>python3 scripts/setup_databases.py --cgmlst</code> first. Only then run the separate <code>--prepare-cgmlst</code> command.</p>
+          <h3>The schema already contains files</h3>
+          <p>The helper protects an existing schema from accidental overwrite. Preserve that schema and manifest, then prepare a reviewed replacement in a separate pipeline checkout or under an approved snapshot process. Do not delete the only copy just to clear the error.</p>
+          <h3>The report says <code>not_run</code> or <code>no_schema</code></h3>
+          <p>Check that you passed the correct explicit path and enabled the matching run parameter. For cgMLST, verify the path contains <code>.schema_config</code>. These status labels mean an analysis was not performed, not that a marker or relationship was absent.</p>
+          <h3>Docker or a remote download fails</h3>
+          <p>Confirm network access and free space, and check that Docker is running with <code>docker info</code>. For an HPC environment, follow local guidance for egress, container images, mounted paths, and shared storage instead of silently switching profiles.</p>
+        </section>
+
+        <a class="next-guide" href="../index.html#cli">
+          <span>Database plan ready?<small>Continue to your samplesheet and CholeraFlow run</small></span>
+          <strong>Open the CLI guide →</strong>
+        </a>
+      </article>
+
+      <aside class="guide-index">
+        <h2>On this page</h2>
+        <nav aria-label="Guide sections">
+          <a href="#map">Database layers</a>
+          <a href="#catalog">Optional database catalog</a>
+          <a href="#prerequisites">Prerequisites</a>
+          <a href="#database-planner">Interactive planner</a>
+          <a href="#download">Download resources</a>
+          <a href="#prepare-cgmlst">Prepare cgMLST</a>
+          <a href="#verify">Readiness checks</a>
+          <a href="#run">Run with databases</a>
+          <a href="#advanced">Markers & updates</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+        <h3>Runtime setup guides</h3>
+        <div class="other-guides">
+          <a class="other-guide" href="java.html">Java 21 LTS</a>
+          <a class="other-guide" href="nextflow.html">Nextflow 24.10.5</a>
+          <a class="other-guide" href="python.html">Python 3.11</a>
+          <a class="other-guide" href="bactopia.html">Bactopia 4.0.0</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="guide-footer">
+    <div class="guide-footer-inner">
+      <p>CholeraFlow · Database setup guide</p>
+      <a href="../index.html#cli">Return to the complete CLI guide</a>
+    </div>
+  </footer>
+  <script src="../assets/setup-guides.js"></script>
+  <script src="../assets/database-guide.js"></script>
+</body>
+</html>
