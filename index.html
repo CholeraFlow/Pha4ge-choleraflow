@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="Learn how to install and run CholeraFlow, a Nextflow pipeline for Vibrio cholerae genomic surveillance. Desktop apps for Windows, Linux, and macOS are planned.">
+  <title>CholeraFlow — Genomic surveillance, made clearer</title>
+  <link rel="icon" type="image/png" href="assets/choleraflow-icon.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102840;
+      --muted: #526579;
+      --paper: #f6f8f6;
+      --white: #fff;
+      --line: #dce5e3;
+      --green: #07844e;
+      --green-dark: #05613d;
+      --green-light: #e7f5ed;
+      --orange: #e66c23;
+      --navy: #09233f;
+      --shadow: 0 18px 54px rgb(22 53 73 / 9%);
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; }
+    button { font: inherit; }
+    code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    ::selection { color: var(--navy); background: #c9efda; }
+    :focus-visible { outline: 3px solid #e66c23; outline-offset: 4px; }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 10px;
+      left: 10px;
+      padding: 10px 15px;
+      transform: translateY(-160%);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(220 229 227 / 80%);
+      background: rgb(246 248 246 / 92%);
+      backdrop-filter: blur(16px);
+    }
+    .nav-wrap {
+      display: flex;
+      width: min(1180px, calc(100% - 44px));
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 1.13rem;
+      font-weight: 780;
+      letter-spacing: -.045em;
+      text-decoration: none;
+    }
+    .brand img { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; }
+    .brand span span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: #334d60;
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--green-dark); }
+    .nav-links .nav-cta { padding: 10px 16px; border-radius: 999px; background: var(--navy); color: white; }
+    .nav-links .nav-cta:hover { background: var(--green-dark); color: white; }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    main { overflow: hidden; }
+    .hero {
+      position: relative;
+      padding: 66px 22px 76px;
+      background:
+        radial-gradient(ellipse at 83% 18%, rgb(212 241 220 / 70%), transparent 34%),
+        radial-gradient(ellipse at 10% 100%, rgb(255 227 194 / 43%), transparent 34%),
+        var(--paper);
+    }
+    .hero-inner { width: min(1180px, 100%); margin: 0 auto; }
+    .hero-copy { max-width: 780px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--green-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 24px; height: 2px; background: var(--orange); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 780px;
+      margin-bottom: 20px;
+      font-size: clamp(2.9rem, 7vw, 5.7rem);
+      font-weight: 760;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-lede { max-width: 650px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .93rem;
+      font-weight: 720;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green-dark); color: var(--white); }
+    .button-primary:hover { background: #034e31; }
+    .button-secondary { border-color: var(--line); background: rgb(255 255 255 / 75%); color: var(--ink); }
+    .button-secondary:hover { background: var(--white); }
+    .hero-logo {
+      display: block;
+      width: min(750px, 100%);
+      height: auto;
+      margin-top: 55px;
+      border: 1px solid rgb(16 40 64 / 7%);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgb(16 40 64 / 6%);
+    }
+    .runtime-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .runtime-strip span {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 65%);
+      color: #3b5366;
+      font-size: .78rem;
+      font-weight: 650;
+    }
+
+    .section { padding: 92px 22px; }
+    .section-inner { width: min(1080px, 100%); margin: 0 auto; }
+    .section-heading { max-width: 690px; margin-bottom: 38px; }
+    .section-heading h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2.15rem, 4.5vw, 3.5rem);
+      letter-spacing: -.06em;
+      line-height: 1.05;
+    }
+    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 1.05rem; }
+    .section-number { color: var(--orange); font-size: .77rem; font-weight: 850; letter-spacing: .14em; }
+
+    .workflow-section { padding-top: 10px; }
+    .workflow-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .workflow-card img { display: block; width: 100%; height: auto; }
+    .workflow-caption { padding: 16px 21px; border-top: 1px solid var(--line); color: var(--muted); font-size: .87rem; }
+
+    .cli-section { background: #edf4ef; }
+    .requirements {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0 0 34px;
+      padding: 0;
+      list-style: none;
+    }
+    .requirement {
+      min-height: 105px;
+      padding: 18px;
+      border: 1px solid #d6e5dc;
+      border-radius: 16px;
+      background: rgb(255 255 255 / 78%);
+    }
+    .requirement strong { display: block; margin-bottom: 3px; font-size: .98rem; }
+    .requirement span { color: var(--muted); font-size: .83rem; }
+    .requirement a { color: var(--green-dark); text-decoration: none; }
+    .requirement a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .steps { display: grid; gap: 16px; }
+    .step {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 20px;
+      padding: 26px;
+      border: 1px solid #dce7e0;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 8px 26px rgb(22 53 73 / 4%);
+    }
+    .step-number {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .step h3 { margin: 3px 0 8px; font-size: 1.2rem; letter-spacing: -.025em; }
+    .step p { margin-bottom: 13px; color: var(--muted); font-size: .94rem; }
+    .step p:last-child { margin-bottom: 0; }
+    .step strong { color: var(--ink); }
+    .code-card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 14px;
+      border: 1px solid #263d50;
+      border-radius: 13px;
+      background: #0c2032;
+      color: #edf6f1;
+    }
+    .code-card pre {
+      overflow-x: auto;
+      margin: 0;
+      padding: 18px 96px 18px 18px;
+      font-size: .84rem;
+      line-height: 1.7;
+      tab-size: 2;
+    }
+    .code-card code { color: inherit; }
+    .copy-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 7px 10px;
+      border: 1px solid #476074;
+      border-radius: 8px;
+      background: #183247;
+      color: white;
+      font-size: .75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-button:hover { background: #23465d; }
+    .copy-status { min-height: 1.4em; margin: 8px 2px 0 !important; color: #557063 !important; font-size: .8rem !important; }
+    .callout {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 10px 10px 0;
+      background: #fff7ed;
+      color: #5e4d3e;
+      font-size: .88rem;
+    }
+    .text-link { color: var(--green-dark); font-weight: 700; text-underline-offset: 3px; }
+    .sample-table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; }
+    .sample-table { width: 100%; border-collapse: collapse; background: #fbfdfb; font-size: .78rem; white-space: nowrap; }
+    .sample-table th, .sample-table td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; }
+    .sample-table th { background: #f1f6f2; color: #365044; font-size: .73rem; }
+    .sample-table tr:last-child td { border-bottom: 0; }
+    .sample-table code { color: #334f60; }
+    .output-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+    .output-item { padding: 14px; border-radius: 12px; background: #f1f6f3; }
+    .output-item code { color: var(--green-dark); font-size: .85rem; font-weight: 700; }
+    .output-item span { display: block; margin-top: 4px; color: var(--muted); font-size: .78rem; }
+
+    .desktop-section { position: relative; }
+    .desktop-intro {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      gap: 42px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse at 100% 0, rgb(29 86 103 / 32%), transparent 43%),
+        var(--navy);
+      color: var(--white);
+    }
+    .desktop-intro h2 { margin-bottom: 15px; font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.06em; line-height: 1.05; }
+    .desktop-intro p { margin-bottom: 0; color: #c1d3df; }
+    .desktop-intro .section-number { color: #ffb978; }
+    .planned-note {
+      padding: 21px;
+      border: 1px solid rgb(219 239 231 / 22%);
+      border-radius: 17px;
+      background: rgb(255 255 255 / 7%);
+    }
+    .planned-note strong { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; font-size: 1rem; }
+    .planned-note strong::before { width: 8px; height: 8px; border-radius: 50%; background: #ffae67; content: ""; }
+    .planned-note p { font-size: .88rem; }
+    .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 17px; }
+    .platform-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--white);
+    }
+    .platform-icon { width: 28px; height: 28px; margin-bottom: 13px; color: var(--green-dark); }
+    .platform-card h3 { margin-bottom: 3px; font-size: 1.05rem; }
+    .platform-card p { margin-bottom: 13px; color: var(--muted); font-size: .85rem; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #fff2e6;
+      color: #954914;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+    .status::before { width: 6px; height: 6px; border-radius: 50%; background: #e8792d; content: ""; }
+
+    .footer { padding: 30px 22px; border-top: 1px solid var(--line); background: #f0f4f1; }
+    .footer-inner {
+      display: flex;
+      width: min(1080px, 100%);
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .footer p { margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer a { color: #385467; text-underline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .nav-wrap { width: min(100% - 32px, 1180px); min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px; }
+      .nav-links .nav-cta { margin-top: 6px; text-align: center; }
+      .hero { padding: 52px 18px 58px; }
+      .hero-logo { margin-top: 38px; }
+      .section { padding: 70px 18px; }
+      .workflow-section { padding-top: 4px; }
+      .requirements { grid-template-columns: repeat(2, 1fr); }
+      .step { grid-template-columns: 42px minmax(0, 1fr); gap: 13px; padding: 20px 15px; }
+      .step-number { width: 38px; height: 38px; border-radius: 12px; }
+      .desktop-intro { grid-template-columns: 1fr; gap: 22px; padding: 25px 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(2.8rem, 15vw, 4rem); }
+      .requirements, .platform-grid, .output-grid { grid-template-columns: 1fr; }
+      .requirement { min-height: 0; }
+      .code-card pre { padding-right: 82px; font-size: .76rem; }
+      .copy-button { padding: 7px 8px; font-size: .69rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#" aria-label="CholeraFlow home">
+        <img src="assets/choleraflow-icon.png" alt="">
+        <span>Cholera<span>Flow</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#cli">CLI guide</a>
+        <a href="#desktop">Desktop apps</a>
+        <a class="nav-cta" href="https://github.com/pha4ge/CholeraFlow" target="_blank" rel="noreferrer">Pipeline source <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="about">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Genomic surveillance for public health</p>
+          <h1>From sequence data to <em>clearer context.</em></h1>
+          <p class="hero-lede">CholeraFlow is an open-source workflow for <i>Vibrio cholerae</i> genomic surveillance. Explore the pipeline, follow the CLI setup guide, and see what’s planned for desktop.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#cli">Start with the CLI <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/pha4ge/CholeraFlow" target="_blank" rel="noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
+          </div>
+          <img class="hero-logo" src="assets/choleraflow-logo.png" alt="CholeraFlow — Vibrio cholerae Genomic Surveillance Pipeline">
+          <div class="runtime-strip" aria-label="Validated runtime versions">
+            <span>Nextflow 24.10.5</span>
+            <span>Java 21 LTS</span>
+            <span>Python 3.11</span>
+            <span>Bactopia 4.0.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow-section" aria-labelledby="workflow-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-number">THE WORKFLOW</p>
+          <h2 id="workflow-title">One pipeline. A connected view.</h2>
+          <p>Quality checks and genome characterization lead into comparative analysis and an offline report designed to support expert review.</p>
+        </div>
+        <figure class="workflow-card">
+          <img src="assets/choleraflow-workflow.png" alt="CholeraFlow workflow diagram showing input and backbone quality control, characterization and comparative analysis, and outbreak interpretation and reporting." loading="lazy">
+          <figcaption class="workflow-caption">A high-level view of the pipeline. Optional analyses may be skipped when inputs or databases are not configured.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section cli-section" id="cli" aria-labelledby="cli-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-number">01 / COMMAND LINE</p>
+          <h2 id="cli-title">Install and run CholeraFlow.</h2>
+          <p>Follow these steps on Linux or macOS; Windows users need WSL 2 with Docker Desktop integration enabled. Bactopia’s official guidance notes limited macOS support and no native Apple silicon support for its Conda installation.</p>
+        </div>
+
+        <ul class="requirements" aria-label="Supported runtime baseline">
+          <li class="requirement"><strong><a href="guides/java.html">Java 21 LTS ↗</a></strong><span>Required by Nextflow · beginner setup</span></li>
+          <li class="requirement"><strong><a href="guides/nextflow.html">Nextflow 24.10.5 ↗</a></strong><span>Use the pinned release · beginner setup</span></li>
+          <li class="requirement"><strong><a href="guides/python.html">Python 3.11 ↗</a></strong><span>For the report environment · beginner setup</span></li>
+          <li class="requirement"><strong><a href="guides/bactopia.html">Bactopia 4.0.0 ↗</a></strong><span>Installed and available on PATH · beginner setup</span></li>
+          <li class="requirement"><strong>Docker</strong><span>Installed and running for the Docker profile</span></li>
+          <li class="requirement"><strong>Internet access</strong><span>For container and test-data downloads</span></li>
+        </ul>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Check your system</h3>
+              <p>Install <a class="text-link" href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noreferrer">Java 21</a>, <a class="text-link" href="https://www.python.org/downloads/" target="_blank" rel="noreferrer">Python 3.11</a>, <a class="text-link" href="https://github.com/conda-forge/miniforge" target="_blank" rel="noreferrer">Miniforge (Conda/Mamba)</a>, and <a class="text-link" href="https://docs.docker.com/desktop/" target="_blank" rel="noreferrer">Docker Desktop</a> first. For Windows, set up a Linux distribution in <a class="text-link" href="https://learn.microsoft.com/windows/wsl/install" target="_blank" rel="noreferrer">WSL 2</a> and enable Docker Desktop’s WSL integration. Nextflow supports POSIX systems and Windows through WSL.</p>
+              <div class="code-card">
+                <pre><code>java -version
+python3.11 --version
+docker --version
+docker info</code></pre>
+                <button class="copy-button" type="button" data-copy="check-versions" aria-label="Copy system check commands">Copy</button>
+                <span id="check-versions" hidden>java -version
+python3.11 --version
+docker --version
+docker info</span>
+              </div>
+              <p class="copy-status" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Install Nextflow and Bactopia</h3>
+              <p>Install the Nextflow launcher once, then use <code>NXF_VER=24.10.5</code> when running the pipeline. Install the tested Bactopia release in its own Conda environment and activate it before the run.</p>
+              <div class="code-card">
+                <pre><code># Install Nextflow
+curl -s https://get.nextflow.io | bash
+chmod +x nextflow
+mkdir -p "$HOME/.local/bin"
+mv nextflow "$HOME/.local/bin/"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Install Bactopia 4.0.0 with Conda
+conda create -n bactopia -c conda-forge -c bioconda bactopia=4.0.0
+conda activate bactopia
+bactopia --version
+NXF_VER=24.10.5 nextflow -version</code></pre>
+                <button class="copy-button" type="button" data-copy="install-tools" aria-label="Copy Nextflow and Bactopia installation commands">Copy</button>
+                <span id="install-tools" hidden># Install Nextflow
+curl -s https://get.nextflow.io | bash
+chmod +x nextflow
+mkdir -p "$HOME/.local/bin"
+mv nextflow "$HOME/.local/bin/"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Install Bactopia 4.0.0 with Conda
+conda create -n bactopia -c conda-forge -c bioconda bactopia=4.0.0
+conda activate bactopia
+bactopia --version
+NXF_VER=24.10.5 nextflow -version</span>
+              </div>
+              <p class="copy-status" aria-live="polite"></p>
+              <div class="callout">Add <code>$HOME/.local/bin</code> to your shell startup file if it is not already on your <code>PATH</code>. See the <a class="text-link" href="https://bactopia.io/installation" target="_blank" rel="noreferrer">official Bactopia installation guide</a> for environment and platform details.</div>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Get the pipeline and Python dependencies</h3>
+              <p>Clone the pipeline source and install its pinned Python dependencies into a virtual environment. Activate Bactopia first, then activate the project virtual environment; this keeps the Bactopia executable on your <code>PATH</code> while using the project’s Python dependencies.</p>
+              <div class="code-card">
+                <pre><code>git clone https://github.com/pha4ge/CholeraFlow.git
+cd CholeraFlow
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+conda activate bactopia
+source .venv/bin/activate</code></pre>
+                <button class="copy-button" type="button" data-copy="get-pipeline" aria-label="Copy pipeline setup commands">Copy</button>
+                <span id="get-pipeline" hidden>git clone https://github.com/pha4ge/CholeraFlow.git
+cd CholeraFlow
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+conda activate bactopia
+source .venv/bin/activate</span>
+              </div>
+              <p class="copy-status" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number" aria-hidden="true">4</span>
+            <div>
+              <h3>Prepare your input files</h3>
+              <p>Create a CSV samplesheet with a <code>sample</code> column and one input type per row: paired reads, single reads, or a gzip-compressed assembly. Replace these example paths with real files that exist on your machine.</p>
+              <div class="sample-table-wrap">
+                <table class="sample-table">
+                  <thead><tr><th>sample</th><th>fastq_1</th><th>fastq_2</th><th>fasta</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>isolate_001</code></td><td><code>/data/isolate_001_R1.fastq.gz</code></td><td><code>/data/isolate_001_R2.fastq.gz</code></td><td></td></tr>
+                    <tr><td><code>isolate_002</code></td><td></td><td></td><td><code>/data/isolate_002.fasta.gz</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">Sample IDs must be unique and use only letters, numbers, and underscores. Assemblies must be gzip-compressed. Metadata is optional; when supplied, use the documented metadata fields and values—do not infer missing epidemiological information.</div>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number" aria-hidden="true">5</span>
+            <div>
+              <h3>Run the workflow</h3>
+              <p>Run from the cloned <code>CholeraFlow</code> directory. Point <code>--input</code> to your samplesheet; add <code>--metadata</code> only if you have a curated metadata CSV.</p>
+              <div class="code-card">
+                <pre><code>NXF_VER=24.10.5 nextflow run main.nf \
+  -profile docker \
+  --use_case outbreak \
+  --input /path/to/samplesheet.csv \
+  --outdir results</code></pre>
+                <button class="copy-button" type="button" data-copy="run-pipeline" aria-label="Copy pipeline run command">Copy</button>
+                <span id="run-pipeline" hidden>NXF_VER=24.10.5 nextflow run main.nf \
+  -profile docker \
+  --use_case outbreak \
+  --input /path/to/samplesheet.csv \
+  --outdir results</span>
+              </div>
+              <p class="copy-status" aria-live="polite"></p>
+              <div class="callout">If you have curated metadata, add <code>--metadata /path/to/metadata.csv</code> as an additional argument. For an initial smoke test, the repository README documents a bundled test-data command. It downloads data and is not a substitute for validating a real cohort. Container images and reference databases also require disk space and network access.</div>
+              <details class="callout">
+                <summary>Try the repository test dataset</summary>
+                <p>After cloning the pipeline, download its test inputs and run the documented example cohort:</p>
+                <div class="code-card">
+                  <pre><code>./tests/testdata/download_test_data.sh
+NXF_VER=24.10.5 nextflow run main.nf \
+  -profile docker \
+  --use_case outbreak \
+  --input tests/testdata/local_samplesheet.csv \
+  --metadata tests/testdata/choleraseq_metadata.csv \
+  --outdir results</code></pre>
+                  <button class="copy-button" type="button" data-copy="test-run" aria-label="Copy test dataset run commands">Copy</button>
+                  <span id="test-run" hidden>./tests/testdata/download_test_data.sh
+NXF_VER=24.10.5 nextflow run main.nf \
+  -profile docker \
+  --use_case outbreak \
+  --input tests/testdata/local_samplesheet.csv \
+  --metadata tests/testdata/choleraseq_metadata.csv \
+  --outdir results</span>
+                </div>
+                <p class="copy-status" aria-live="polite"></p>
+              </details>
+              <div class="callout">The default workflow profile can use up to 8 CPUs and 32 GB of memory. Resource requirements vary by cohort and analysis; the <code>low_resource</code> profile caps requests at 2 CPUs and 6 GB but does not guarantee every cohort will fit.</div>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number" aria-hidden="true">6</span>
+            <div>
+              <h3>Review the report and outputs</h3>
+              <p>When the run succeeds, open the self-contained HTML report in a browser. Keep the provenance and intermediate run files for reproducibility.</p>
+              <div class="output-grid">
+                <div class="output-item"><code>results/reports/outbreak_report.html</code><span>Open the self-contained report</span></div>
+                <div class="output-item"><code>results/pipeline_info/</code><span>Execution reports and trace</span></div>
+                <div class="output-item"><code>work/</code><span>Nextflow task work and logs</span></div>
+              </div>
+              <div class="code-card">
+                <pre><code># Resume an interrupted run
+NXF_VER=24.10.5 nextflow run main.nf \
+  -resume -profile docker --outdir results</code></pre>
+                <button class="copy-button" type="button" data-copy="resume-run" aria-label="Copy resume command">Copy</button>
+                <span id="resume-run" hidden># Resume an interrupted run
+NXF_VER=24.10.5 nextflow run main.nf \
+  -resume -profile docker --outdir results</span>
+              </div>
+              <p class="copy-status" aria-live="polite"></p>
+              <p>For options and scientific limitations, read the <a class="text-link" href="https://github.com/pha4ge/CholeraFlow/blob/main/docs/usage.md" target="_blank" rel="noreferrer">pipeline usage guide</a> and the <a class="text-link" href="https://github.com/pha4ge/CholeraFlow#scientific-constraints" target="_blank" rel="noreferrer">scientific constraints</a>.</p>
+              <div class="callout">Genomic clusters do not prove transmission, and AMR genotypes do not replace phenotypic antimicrobial susceptibility testing. Interpret findings with epidemiological and laboratory evidence.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section desktop-section" id="desktop" aria-labelledby="desktop-title">
+      <div class="section-inner">
+        <div class="desktop-intro">
+          <div>
+            <p class="section-number">02 / DESKTOP APPLICATIONS</p>
+            <h2 id="desktop-title">A simpler way to launch is on the roadmap.</h2>
+            <p>We plan desktop companions to make CholeraFlow easier to configure and run—while keeping the scientific workflow transparent and reproducible.</p>
+          </div>
+          <aside class="planned-note" aria-label="Desktop application availability">
+            <strong>Planned, not released</strong>
+            <p>Desktop apps are upcoming. No installers, download links, or release date are available yet. Use the CLI guide above to run CholeraFlow today.</p>
+          </aside>
+        </div>
+        <div class="platform-grid">
+          <article class="platform-card">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5.5 10.5 4v7H3v-5.5Zm9-1.7L21 2v9h-9V3.8ZM3 12.5h7.5v7L3 18v-5.5Zm9 0h9v9l-9-1.8v-7.2Z" fill="currentColor"/></svg>
+            <h3>Windows</h3>
+            <p>Desktop companion planned for Windows.</p>
+            <span class="status">Coming soon</span>
+          </article>
+          <article class="platform-card">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 3.2 7.4v9.2l8.8 4.6 8.8-4.6V7.4L12 2.8Zm0 2.2 6.6 3.4-6.6 3.5-6.6-3.5L12 5Zm-7 5.1 6 3.1v6.2l-6-3.1v-6.2Zm14 0v6.2l-6 3.1v-6.2l6-3.1Z" fill="currentColor"/></svg>
+            <h3>Linux</h3>
+            <p>Desktop companion planned for Linux.</p>
+            <span class="status">Coming soon</span>
+          </article>
+          <article class="platform-card">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.7c0-2 1.6-3 1.7-3.1a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.4.7-3 .7-.7 0-1.7-.7-2.8-.7a4.2 4.2 0 0 0-3.5 2.1c-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2 2.5 2 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2a9.3 9.3 0 0 0 1.2-2.4 3.6 3.6 0 0 1-2.1-3.2ZM14.5 6.8a3.6 3.6 0 0 0 .8-2.6 3.9 3.9 0 0 0-2.5 1.3 3.4 3.4 0 0 0-.8 2.5 3.3 3.3 0 0 0 2.5-1.2Z" fill="currentColor"/></svg>
+            <h3>macOS</h3>
+            <p>Desktop companion planned for macOS.</p>
+            <span class="status">Coming soon</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>CholeraFlow · Open-source genomic surveillance workflow</p>
+      <div class="footer-links">
+        <a href="https://github.com/pha4ge/CholeraFlow" target="_blank" rel="noreferrer">Pipeline source</a>
+        <a href="https://github.com/CholeraFlow/Pha4ge-choleraflow" target="_blank" rel="noreferrer">Website repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    document.querySelectorAll(".copy-button").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const code = document.getElementById(button.dataset.copy).textContent.trim();
+        const status = button.closest(".code-card").nextElementSibling;
+        try {
+          await navigator.clipboard.writeText(code);
+          status.textContent = "Copied to clipboard.";
+        } catch (error) {
+          status.textContent = "Clipboard access is unavailable here. Select the command above and copy it manually.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="Install and verify Bactopia 4.0.0 in an isolated Conda environment for CholeraFlow.">
+  <title>Install Bactopia 4.0.0 · CholeraFlow setup guide</title>
+  <link rel="icon" type="image/png" href="../assets/choleraflow-icon.png">
+  <link rel="stylesheet" href="../assets/setup-guides.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="guide-header">
+    <div class="guide-topbar">
+      <a class="guide-brand" href="../index.html">
+        <img src="../assets/choleraflow-icon.png" alt="">
+        <span>Cholera<span>Flow</span></span>
+      </a>
+      <nav class="guide-nav" aria-label="Main navigation">
+        <a href="../index.html#cli">CLI guide</a>
+        <a class="guide-nav-cta" href="../index.html#desktop">Desktop apps</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main" id="main">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#cli">CLI setup</a> / Bactopia</p>
+    <section class="guide-hero">
+      <p class="guide-kicker">Prerequisite guide 04 / 04</p>
+      <h1>Install Bactopia <span class="guide-version">4.0.0</span></h1>
+      <p>Bactopia provides CholeraFlow’s bacterial genome-processing backbone. Install its command in a dedicated Conda environment, keep Docker available for the recommended profile, and verify the installed version before submitting data.</p>
+    </section>
+
+    <div class="guide-grid">
+      <article class="guide-content">
+        <section class="guide-panel" id="what-you-need">
+          <h2>Understand the requirements</h2>
+          <p>Install these prerequisites before creating the Bactopia environment:</p>
+          <ul class="dependency-list">
+            <li><strong>Miniforge / Conda</strong>Creates an isolated Bactopia environment</li>
+            <li><strong>Docker</strong>Recommended container engine for this workflow</li>
+            <li><strong>Internet and disk space</strong>Packages, databases, and containers download as needed</li>
+            <li><strong>Linux shell</strong>Linux or WSL 2; macOS support has limitations</li>
+            <li><strong>Java 21 and Nextflow</strong>Use CholeraFlow’s supported versions</li>
+            <li><strong>Python 3.11</strong>Use a separate project virtual environment</li>
+          </ul>
+          <p>Follow the guides for <a href="java.html">Java</a>, <a href="python.html">Python</a>, and <a href="nextflow.html">Nextflow</a> if these are not installed yet. Bactopia itself will bring its software package dependencies into the Conda environment.</p>
+          <p class="note"><strong>Platform support:</strong> Bactopia documents Windows use through WSL rather than a native Windows installation. Its macOS support is limited; its Conda installation does not support Apple silicon. Review the <a href="https://bactopia.io/installation" target="_blank" rel="noreferrer">official Bactopia installation guide</a> before choosing a Mac setup.</p>
+        </section>
+
+        <section class="guide-panel" id="install">
+          <h2>Create a dedicated Bactopia environment</h2>
+          <ol>
+            <li>Install <a href="https://github.com/conda-forge/miniforge" target="_blank" rel="noreferrer">Miniforge</a> if you do not already have Conda. Follow its official installer prompts and initialize Conda for your shell.</li>
+            <li>Close and reopen the terminal. Check that the <code>conda</code> command is available.</li>
+            <li>Create a new environment pinned to Bactopia 4.0.0. This can take several minutes and requires an internet connection.</li>
+          </ol>
+          <div class="code-card">
+            <pre><code>conda --version
+conda create -n bactopia -c conda-forge -c bioconda bactopia=4.0.0</code></pre>
+            <button class="copy-button" type="button" data-copy="create-bactopia" aria-label="Copy Bactopia environment creation commands">Copy</button>
+            <span id="create-bactopia" hidden>conda --version
+conda create -n bactopia -c conda-forge -c bioconda bactopia=4.0.0</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p>When Conda asks you to confirm the package plan, review it and enter <code>y</code> to continue. Leave Conda’s channel order as shown so it can resolve the Bioconda packages.</p>
+
+          <div class="platform-box">
+            <h3>Activate and verify Bactopia</h3>
+            <p>Activate the environment in every new terminal session where you intend to run CholeraFlow:</p>
+            <div class="code-card">
+              <pre><code>conda activate bactopia
+command -v bactopia
+bactopia --version</code></pre>
+              <button class="copy-button" type="button" data-copy="verify-bactopia" aria-label="Copy Bactopia verification commands">Copy</button>
+              <span id="verify-bactopia" hidden>conda activate bactopia
+command -v bactopia
+bactopia --version</span>
+            </div>
+            <p class="copy-status" aria-live="polite"></p>
+            <div class="success-box"><strong>What success looks like</strong>The first command activates the environment, the second prints a path containing the <code>bactopia</code> environment, and the final output identifies Bactopia <code>4.0.0</code>.</div>
+          </div>
+        </section>
+
+        <section class="guide-panel" id="docker">
+          <h2>Check Docker before running the pipeline</h2>
+          <p>CholeraFlow’s recommended outer profile is <code>-profile docker</code>. Docker must be installed, started, and accessible to the same user running Nextflow. Install <a href="https://docs.docker.com/desktop/" target="_blank" rel="noreferrer">Docker Desktop on macOS or Windows</a>, or follow Docker’s <a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noreferrer">Ubuntu Engine installation guide</a>. On Windows, enable <a href="https://docs.docker.com/desktop/features/wsl/" target="_blank" rel="noreferrer">WSL integration</a> for the Ubuntu distribution you use.</p>
+          <div class="code-card">
+            <pre><code>docker --version
+docker info</code></pre>
+            <button class="copy-button" type="button" data-copy="verify-docker" aria-label="Copy Docker verification commands">Copy</button>
+            <span id="verify-docker" hidden>docker --version
+docker info</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p class="note"><strong>Profiles are separate:</strong> CholeraFlow’s <code>-profile docker</code> controls its workflow processes. The Bactopia profile used inside that workflow is a separate setting and defaults to Docker too. Keep Docker available for both unless you have configured a different supported container engine.</p>
+        </section>
+
+        <section class="guide-panel" id="run">
+          <h2>Prepare the environment for CholeraFlow</h2>
+          <p>After installing the pipeline and its Python dependencies, start a fresh terminal session and activate Bactopia first. Then enter the source checkout and activate its Python virtual environment:</p>
+          <div class="code-card">
+            <pre><code>conda activate bactopia
+cd CholeraFlow
+source .venv/bin/activate
+command -v bactopia
+python --version</code></pre>
+            <button class="copy-button" type="button" data-copy="activate-both" aria-label="Copy combined environment activation commands">Copy</button>
+            <span id="activate-both" hidden>conda activate bactopia
+cd CholeraFlow
+source .venv/bin/activate
+command -v bactopia
+python --version</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p>The Bactopia executable should still be found, and Python should report 3.11.x. Now follow the <a href="../index.html#cli">main CLI guide</a> to prepare a samplesheet and run the workflow.</p>
+          <p class="note"><strong>Separate Nextflow runtimes:</strong> CholeraFlow pins its own launcher to Nextflow 24.10.5. Bactopia starts a nested workflow and manages its runtime separately. Do not assume the outer version pin describes the nested Bactopia execution.</p>
+        </section>
+
+        <section class="guide-panel" id="troubleshooting">
+          <h2>If something goes wrong</h2>
+          <h3><code>conda: command not found</code></h3>
+          <p>Finish Miniforge’s shell initialization, close and reopen the terminal, then try again. On WSL, initialize Conda in the Linux shell, not in Windows PowerShell.</p>
+          <h3><code>bactopia: command not found</code></h3>
+          <p>Run <code>conda activate bactopia</code> and check <code>command -v bactopia</code>. If activation fails, create the environment again and confirm that the package solver completed successfully.</p>
+          <h3>Docker cannot connect to its daemon</h3>
+          <p>Start Docker Desktop, wait until it reports that Docker is running, and retry <code>docker info</code>. In WSL, verify that integration is enabled for the distribution you are using.</p>
+          <h3>Conda cannot solve or download packages</h3>
+          <p>Confirm internet access, keep the listed channel order, and check that you are using a supported Linux x86_64 environment. For platform-specific limitations, use the linked Bactopia installation guide.</p>
+        </section>
+
+        <a class="next-guide" href="../index.html#cli">
+          <span>All prerequisites installed?<small>Continue to samplesheets and the full run command</small></span>
+          <strong>Open the CLI guide →</strong>
+        </a>
+      </article>
+
+      <aside class="guide-index">
+        <h2>On this page</h2>
+        <nav aria-label="Guide sections">
+          <a href="#what-you-need">Dependencies</a>
+          <a href="#install">Install Bactopia</a>
+          <a href="#docker">Verify Docker</a>
+          <a href="#run">Prepare to run</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+        <h3>Other setup guides</h3>
+        <div class="other-guides">
+          <a class="other-guide" href="java.html">Java 21 LTS</a>
+          <a class="other-guide" href="python.html">Python 3.11</a>
+          <a class="other-guide" href="nextflow.html">Nextflow 24.10.5</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="guide-footer">
+    <div class="guide-footer-inner">
+      <p>CholeraFlow · Bactopia 4.0.0 setup</p>
+      <a href="../index.html#cli">Return to the complete CLI guide</a>
+    </div>
+  </footer>
+  <script src="../assets/setup-guides.js"></script>
+</body>
+</html>

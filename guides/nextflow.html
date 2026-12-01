@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="Install the Nextflow launcher and run the CholeraFlow-tested Nextflow 24.10.5 release.">
+  <title>Install Nextflow 24.10.5 · CholeraFlow setup guide</title>
+  <link rel="icon" type="image/png" href="../assets/choleraflow-icon.png">
+  <link rel="stylesheet" href="../assets/setup-guides.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="guide-header">
+    <div class="guide-topbar">
+      <a class="guide-brand" href="../index.html">
+        <img src="../assets/choleraflow-icon.png" alt="">
+        <span>Cholera<span>Flow</span></span>
+      </a>
+      <nav class="guide-nav" aria-label="Main navigation">
+        <a href="../index.html#cli">CLI guide</a>
+        <a class="guide-nav-cta" href="../index.html#desktop">Desktop apps</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main" id="main">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#cli">CLI setup</a> / Nextflow</p>
+    <section class="guide-hero">
+      <p class="guide-kicker">Prerequisite guide 03 / 04</p>
+      <h1>Install Nextflow <span class="guide-version">24.10.5</span></h1>
+      <p>Nextflow coordinates pipeline tasks, containers, and results. Install its small launcher once; select the tested Nextflow release when invoking CholeraFlow so the version is reproducible.</p>
+    </section>
+
+    <div class="guide-grid">
+      <article class="guide-content">
+        <section class="guide-panel" id="what-you-need">
+          <h2>Before you begin</h2>
+          <p>Install and verify <a href="java.html">Java 21</a> first. Use Bash on Linux or WSL, or Terminal on macOS. Nextflow does not run as a native Windows command for this workflow; use WSL 2.</p>
+          <ul class="dependency-list">
+            <li><strong>Java 21 LTS</strong>Nextflow needs a compatible Java runtime</li>
+            <li><strong>Bash 3.2 or newer</strong>Available by default on Linux and WSL</li>
+            <li><strong>curl</strong>Downloads the official Nextflow launcher</li>
+            <li><strong>Internet connection</strong>Needed for installation and first version launch</li>
+          </ul>
+          <p>For more detail, see the <a href="https://docs.seqera.io/nextflow/install" target="_blank" rel="noreferrer">official Nextflow installation guide</a>.</p>
+        </section>
+
+        <section class="guide-panel" id="install">
+          <h2>Install the Nextflow launcher</h2>
+          <ol>
+            <li>Open the terminal you will use for CholeraFlow.</li>
+            <li>Change to your home directory so the downloaded launcher does not end up inside a project checkout.</li>
+            <li>Download the official self-installing launcher, make it executable, and move it into your personal command directory.</li>
+          </ol>
+          <div class="code-card">
+            <pre><code>cd "$HOME"
+curl -s https://get.nextflow.io | bash
+chmod +x nextflow
+mkdir -p "$HOME/.local/bin"
+mv nextflow "$HOME/.local/bin/nextflow"
+export PATH="$HOME/.local/bin:$PATH"</code></pre>
+            <button class="copy-button" type="button" data-copy="install-nextflow" aria-label="Copy Nextflow installation commands">Copy</button>
+            <span id="install-nextflow" hidden>cd "$HOME"
+curl -s https://get.nextflow.io | bash
+chmod +x nextflow
+mkdir -p "$HOME/.local/bin"
+mv nextflow "$HOME/.local/bin/nextflow"
+export PATH="$HOME/.local/bin:$PATH"</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <p class="note"><strong>Why use your home directory?</strong> It avoids downloading a launcher into the CholeraFlow source folder. The <code>export</code> line updates PATH for this terminal window; add the same line to your shell startup file to keep it available in new terminals.</p>
+
+          <div class="platform-box">
+            <h3>Keep Nextflow on PATH after restarting the terminal</h3>
+            <p>Use the line matching your shell. Add it once to the end of the indicated file, then open a new terminal:</p>
+            <ul>
+              <li>Ubuntu or WSL Bash: add it to <code>~/.bashrc</code></li>
+              <li>macOS zsh (default): add it to <code>~/.zshrc</code></li>
+            </ul>
+            <p>For example, to append it to Bash’s startup file:</p>
+            <div class="code-card">
+              <pre><code>printf '\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$HOME/.bashrc"</code></pre>
+              <button class="copy-button" type="button" data-copy="path-bash" aria-label="Copy Bash PATH setup command">Copy</button>
+              <span id="path-bash" hidden>printf '\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$HOME/.bashrc"</span>
+            </div>
+            <p class="copy-status" aria-live="polite"></p>
+            <p>On macOS, replace <code>.bashrc</code> with <code>.zshrc</code>. If you are new to shell startup files, the one-terminal <code>export PATH=...</code> command is sufficient until you close that terminal.</p>
+          </div>
+        </section>
+
+        <section class="guide-panel" id="verify">
+          <h2>Run CholeraFlow’s tested version</h2>
+          <p>Nextflow can select its own release for a single command. You do not need to downgrade or replace the launcher. Run this from any directory:</p>
+          <div class="code-card">
+            <pre><code>NXF_VER=24.10.5 nextflow -version</code></pre>
+            <button class="copy-button" type="button" data-copy="verify-nextflow" aria-label="Copy pinned Nextflow version check">Copy</button>
+            <span id="verify-nextflow" hidden>NXF_VER=24.10.5 nextflow -version</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <div class="success-box"><strong>What success looks like</strong>The output identifies Nextflow <code>24.10.5</code>. The first use may download that version, so allow it time and keep the internet connection active.</div>
+          <p>After cloning CholeraFlow, the same version pin is used for help and workflow runs:</p>
+          <div class="code-card">
+            <pre><code>cd CholeraFlow
+NXF_VER=24.10.5 nextflow run main.nf --help</code></pre>
+            <button class="copy-button" type="button" data-copy="help-nextflow" aria-label="Copy CholeraFlow command-line help command">Copy</button>
+            <span id="help-nextflow" hidden>cd CholeraFlow
+NXF_VER=24.10.5 nextflow run main.nf --help</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+        </section>
+
+        <section class="guide-panel" id="troubleshooting">
+          <h2>If something goes wrong</h2>
+          <h3><code>nextflow: command not found</code></h3>
+          <p>Run <code>export PATH="$HOME/.local/bin:$PATH"</code> again in the current terminal. Check that the launcher exists with <code>ls -l "$HOME/.local/bin/nextflow"</code>. Add the PATH line to your shell startup file as described above.</p>
+          <h3>Nextflow says Java is missing or too old</h3>
+          <p>Run <code>java -version</code> in the same terminal. Follow the <a href="java.html">Java 21 guide</a>, then reopen the terminal and retry.</p>
+          <h3>It cannot download the pinned version</h3>
+          <p>Nextflow must reach its download service the first time a release is run. Check your network or proxy settings and retry <code>NXF_VER=24.10.5 nextflow -version</code>.</p>
+        </section>
+
+        <a class="next-guide" href="bactopia.html">
+          <span>Next prerequisite<small>Install the bacterial analysis workflow</small></span>
+          <strong>Bactopia 4.0.0 →</strong>
+        </a>
+      </article>
+
+      <aside class="guide-index">
+        <h2>On this page</h2>
+        <nav aria-label="Guide sections">
+          <a href="#what-you-need">Before you begin</a>
+          <a href="#install">Install launcher</a>
+          <a href="#verify">Verify version</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+        <h3>Other setup guides</h3>
+        <div class="other-guides">
+          <a class="other-guide" href="java.html">Java 21 LTS</a>
+          <a class="other-guide" href="python.html">Python 3.11</a>
+          <a class="other-guide" href="bactopia.html">Bactopia 4.0.0</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="guide-footer">
+    <div class="guide-footer-inner">
+      <p>CholeraFlow · Nextflow 24.10.5 setup</p>
+      <a href="../index.html#cli">Return to the complete CLI guide</a>
+    </div>
+  </footer>
+  <script src="../assets/setup-guides.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="Beginner-friendly instructions for installing and verifying Java 21 LTS for CholeraFlow and Nextflow.">
+  <title>Install Java 21 LTS · CholeraFlow setup guide</title>
+  <link rel="icon" type="image/png" href="../assets/choleraflow-icon.png">
+  <link rel="stylesheet" href="../assets/setup-guides.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="guide-header">
+    <div class="guide-topbar">
+      <a class="guide-brand" href="../index.html">
+        <img src="../assets/choleraflow-icon.png" alt="">
+        <span>Cholera<span>Flow</span></span>
+      </a>
+      <nav class="guide-nav" aria-label="Main navigation">
+        <a href="../index.html#cli">CLI guide</a>
+        <a class="guide-nav-cta" href="../index.html#desktop">Desktop apps</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main" id="main">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#cli">CLI setup</a> / Java</p>
+    <section class="guide-hero">
+      <p class="guide-kicker">Prerequisite guide 01 / 04</p>
+      <h1>Install Java <span class="guide-version">21 LTS</span></h1>
+      <p>Java is the runtime that launches Nextflow. CholeraFlow’s tested setup uses Java 21. Install it once, verify the version in the same terminal you plan to use, then continue to Nextflow.</p>
+    </section>
+
+    <div class="guide-grid">
+      <article class="guide-content">
+        <section class="guide-panel" id="what-you-need">
+          <h2>Before you begin</h2>
+          <p>Use a terminal on Linux or macOS. On Windows, install a Linux distribution with WSL 2 and run these Linux commands <strong>inside WSL</strong>. Installing Java for Windows does not install it inside WSL.</p>
+          <ul class="dependency-list">
+            <li><strong>Java Development Kit</strong>OpenJDK 21 (not just a browser plug-in)</li>
+            <li><strong>Internet connection</strong>To download the installer or OS package</li>
+            <li><strong>Administrator access</strong>Needed for system package installation; macOS installers may prompt for approval</li>
+            <li><strong>Supported shell</strong>Bash in Linux/WSL, or Terminal with zsh/bash on macOS</li>
+          </ul>
+          <p class="note"><strong>Java vs. JavaScript:</strong> These are different technologies. This guide installs Java, not JavaScript.</p>
+        </section>
+
+        <section class="guide-panel" id="install">
+          <h2>Install Java 21</h2>
+          <div class="platform-box">
+            <h3>Ubuntu 24.04 or Windows WSL 2 with Ubuntu</h3>
+            <p>Open the Ubuntu terminal. Refresh its package list, then install the Java 21 development kit:</p>
+            <div class="code-card">
+              <pre><code>sudo apt update
+sudo apt install -y openjdk-21-jdk</code></pre>
+              <button class="copy-button" type="button" data-copy="ubuntu-install" aria-label="Copy Ubuntu Java installation commands">Copy</button>
+              <span id="ubuntu-install" hidden>sudo apt update
+sudo apt install -y openjdk-21-jdk</span>
+            </div>
+            <p class="copy-status" aria-live="polite"></p>
+            <p>Enter your Linux account password if prompted. The terminal does not display password characters while you type.</p>
+          </div>
+
+          <div class="platform-box">
+            <h3>macOS</h3>
+            <ol>
+              <li>Open the <a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noreferrer">Eclipse Temurin 21 download page</a>.</li>
+              <li>Select the macOS installer for Java 21. Choose <strong>aarch64</strong> for Apple silicon, or <strong>x64</strong> for an Intel Mac.</li>
+              <li>Open the downloaded <code>.pkg</code> installer and follow its prompts.</li>
+              <li>Close and reopen Terminal so it detects the newly installed Java.</li>
+            </ol>
+          </div>
+
+          <div class="platform-box">
+            <h3>Windows</h3>
+            <p>CholeraFlow’s command-line workflow is intended to run in a POSIX-style environment. Install <a href="https://learn.microsoft.com/windows/wsl/install" target="_blank" rel="noreferrer">WSL 2</a>, open its Ubuntu terminal, and use the Ubuntu instructions above. Keep the pipeline files inside the WSL Linux filesystem for best compatibility.</p>
+          </div>
+        </section>
+
+        <section class="guide-panel" id="verify">
+          <h2>Verify the installation</h2>
+          <p>In the terminal you will use for CholeraFlow, run:</p>
+          <div class="code-card">
+            <pre><code>java -version
+command -v java</code></pre>
+            <button class="copy-button" type="button" data-copy="verify-java" aria-label="Copy Java verification commands">Copy</button>
+            <span id="verify-java" hidden>java -version
+command -v java</span>
+          </div>
+          <p class="copy-status" aria-live="polite"></p>
+          <div class="success-box"><strong>What success looks like</strong>The first command prints a version beginning with <code>21</code>, and the second prints the path to the Java executable.</div>
+          <p class="note">If you see Java 17 or another version, Java 21 may be installed alongside it. On macOS, inspect installed versions with <code>/usr/libexec/java_home -V</code>. On Ubuntu, use <code>sudo update-alternatives --config java</code> to select Java 21.</p>
+        </section>
+
+        <section class="guide-panel" id="troubleshooting">
+          <h2>If something goes wrong</h2>
+          <h3><code>java: command not found</code></h3>
+          <p>Close and reopen the terminal after installation. On macOS, rerun the Temurin installer and verify that it completed. In WSL, install Java inside Ubuntu rather than only on Windows.</p>
+          <h3>Nextflow reports an unsupported Java version</h3>
+          <p>Check <code>java -version</code> in the same terminal where you run Nextflow. If multiple Java versions are installed, select Java 21 and reopen the terminal before continuing.</p>
+        </section>
+
+        <a class="next-guide" href="nextflow.html">
+          <span>Next prerequisite<small>Continue to the workflow launcher</small></span>
+          <strong>Nextflow 24.10.5 →</strong>
+        </a>
+      </article>
+
+      <aside class="guide-index">
+        <h2>On this page</h2>
+        <nav aria-label="Guide sections">
+          <a href="#what-you-need">Before you begin</a>
+          <a href="#install">Install Java</a>
+          <a href="#verify">Verify installation</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+        <h3>Other setup guides</h3>
+        <div class="other-guides">
+          <a class="other-guide" href="nextflow.html">Nextflow 24.10.5</a>
+          <a class="other-guide" href="python.html">Python 3.11</a>
+          <a class="other-guide" href="bactopia.html">Bactopia 4.0.0</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="guide-footer">
+    <div class="guide-footer-inner">
+      <p>CholeraFlow · Java 21 LTS setup</p>
+      <a href="../index.html#cli">Return to the complete CLI guide</a>
+    </div>
+  </footer>
+  <script src="../assets/setup-guides.js"></script>
+</body>
+</html>
